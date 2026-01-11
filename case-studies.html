@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies & Testimonials | ZensusTech</title>
+    <meta name="description" content="Explore how ZensusTech helps SMBs modernize cloud infrastructure, optimize costs, and improve security across Azure, AWS, and GCP.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        /* Enhanced Case Studies Page */
+        .hero-case-studies {
+            background: linear-gradient(135deg, rgba(11, 92, 255, 0.9), rgba(0, 163, 255, 0.9)),
+                        url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&h=600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 140px 0 80px;
+            color: white;
+            text-align: center;
+            position: relative;
+            margin-top: 80px;
+            border-radius: 0 0 30px 30px;
+            overflow: hidden;
+        }
+        
+        .hero-case-studies::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 100%);
+            z-index: 1;
+        }
+        
+        .hero-case-studies .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-case-studies h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .hero-case-studies .text-gradient {
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-case-studies p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+        }
+        
+        /* Case Studies Cards Enhancement */
+        .case-studies-grid {
+            display: grid;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .case-study-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+        }
+        
+        .case-study-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(11, 92, 255, 0.15);
+        }
+        
+        .case-study-image {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-study-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .case-study-card:hover .case-study-image img {
+            transform: scale(1.05);
+        }
+        
+        .case-study-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #0b5cff, #00a3ff);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(11, 92, 255, 0.3);
+        }
+        
+        .case-study-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .case-study-industry {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(11, 92, 255, 0.1);
+            color: #0b5cff;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            width: fit-content;
+        }
+        
+        .case-study-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+        
+        .case-study-content > p {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .case-study-challenge,
+        .case-study-solution,
+        .case-study-results {
+            margin-bottom: 25px;
+        }
+        
+        .case-study-challenge h4,
+        .case-study-solution h4,
+        .case-study-results h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .case-study-challenge p,
+        .case-study-solution ul {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .case-study-solution ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .case-study-solution li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .case-study-solution li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .result-item {
+            text-align: center;
+            padding: 20px 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .result-value {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b5cff, #00a3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        /* Enhanced Testimonials Section */
+        .testimonials-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0b5cff, #00a3ff);
+        }
+        
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 80px;
+            color: rgba(11, 92, 255, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(11, 92, 255, 0.1);
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #475569;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info {
+            flex: 1;
+        }
+        
+        .author-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .author-company {
+            font-size: 14px;
+            color: #0b5cff;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .author-role {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .company-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(11, 92, 255, 0.1);
+            color: #0b5cff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
+        /* Testimonial Stats */
+        .testimonial-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .testimonial-stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .testimonial-stat-value {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b5cff, #00a3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        .testimonial-stat-label {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        /* Industries Grid Enhancement */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .industry-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .industry-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(11, 92, 255, 0.1);
+            border-color: #0b5cff;
+        }
+        
+        .industry-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(11, 92, 255, 0.1), rgba(0, 163, 255, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: #0b5cff;
+        }
+        
+        .industry-card h3 {
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+        
+        .industry-card p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .case-study-card {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            
+            .case-study-image {
+                height: 300px;
+            }
+            
+            .testimonials-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonial-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-case-studies {
+                padding: 120px 0 60px;
+                margin-top: 70px;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .hero-case-studies h1 {
+                font-size: 36px;
+            }
+            
+            .hero-case-studies p {
+                font-size: 18px;
+            }
+            
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .industries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-case-studies h1 {
+                font-size: 32px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-study-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919823101112" class="whatsapp-float" target="_blank" aria-label="Contact on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="images/zensustech-logo.png" alt="ZensusTech Logo" onerror="this.onerror=null; this.src='images/logo-placeholder.svg';">
+                    <span class="logo-text">Zensus<span class="logo-highlight">Tech</span></span>
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="case-studies.html" class="nav-link active">Case Studies</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="contact.html" class="nav-cta">Get Started</a>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Case Studies Hero -->
+    <section class="hero-case-studies">
+        <div class="container">
+            <h1 class="animate-fade-up">Real Success <span class="text-gradient">Stories</span></h1>
+            <p class="animate-fade-up" data-delay="100">Discover how businesses transformed their operations with our cloud solutions</p>
+            <div class="hero-buttons animate-fade-up" data-delay="200">
+                <a href="#case-studies" class="hero-btn-primary">
+                    <span>View Case Studies</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+                <a href="contact.html" class="hero-btn-secondary">
+                    <span>Share Your Challenge</span>
+                    <i class="fas fa-lightbulb"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Overview -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Impact</span>
+                <h2 class="section-title">Measurable Business Outcomes</h2>
+                <p class="section-subtitle">We deliver tangible results that drive growth and efficiency</p>
+            </div>
+            
+            <div class="results-overview">
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="result-number">32%</div>
+                    <div class="result-label">Average Cost Reduction</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="result-number">99.9%</div>
+                    <div class="result-label">Uptime Improvement</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="result-number">100%</div>
+                    <div class="result-label">Security Compliance</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="result-number">5x</div>
+                    <div class="result-label">Faster Deployment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="section" id="case-studies">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Case Studies</h2>
+                <p class="section-subtitle">Transformative cloud solutions for diverse business challenges</p>
+            </div>
+            
+            <div class="case-studies-grid">
+                <div class="case-study-card">
+                    <div class="case-study-image">
+                        <img src="https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?auto=format&fit=crop&w=1200&q=80" alt="Retail Cloud Migration">
+                        <div class="case-study-badge">Azure Migration</div>
+                    </div>
+                    <div class="case-study-content">
+                        <span class="case-study-industry">Retail</span>
+                        <h3>UK Retail SMB – Azure Migration</h3>
+                        <p>Migrated on-premises workloads to Azure, reducing infrastructure costs by 32% while improving uptime and scalability.</p>
+                        
+                        <div class="case-study-challenge">
+                            <h4>Challenge:</h4>
+                            <p>Legacy infrastructure causing high maintenance costs and limited scalability for seasonal demand spikes.</p>
+                        </div>
+                        
+                        <div class="case-study-solution">
+                            <h4>Solution:</h4>
+                            <ul>
+                                <li>Assessment and migration planning</li>
+                                <li>Azure Virtual Machines deployment</li>
+                                <li>Azure SQL Database migration</li>
+                                <li>Auto-scaling configuration</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="case-study-results">
+                            <h4>Results:</h4>
+                            <div class="results-grid">
+                                <div class="result-item">
+                                    <div class="result-value">32%</div>
+                                    <div class="result-label">Cost Reduction</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">99.9%</div>
+                                    <div class="result-label">Uptime</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">4x</div>
+                                    <div class="result-label">Scalability</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-study-card">
+                    <div class="case-study-image">
+                        <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1200&q=80" alt="SaaS DevOps">
+                        <div class="case-study-badge">DevOps Automation</div>
+                    </div>
+                    <div class="case-study-content">
+                        <span class="case-study-industry">SaaS</span>
+                        <h3>India-based SaaS Startup – DevOps Automation</h3>
+                        <p>Implemented CI/CD pipelines and Infrastructure as Code, cutting deployment time from days to minutes.</p>
+                        
+                        <div class="case-study-challenge">
+                            <h4>Challenge:</h4>
+                            <p>Manual deployment processes causing delays, errors, and inability to scale development team.</p>
+                        </div>
+                        
+                        <div class="case-study-solution">
+                            <h4>Solution:</h4>
+                            <ul>
+                                <li>AWS CI/CD pipeline implementation</li>
+                                <li>Infrastructure as Code with Terraform</li>
+                                <li>Containerization with Docker & Kubernetes</li>
+                                <li>Automated testing integration</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="case-study-results">
+                            <h4>Results:</h4>
+                            <div class="results-grid">
+                                <div class="result-item">
+                                    <div class="result-value">90%</div>
+                                    <div class="result-label">Faster Deployments</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">75%</div>
+                                    <div class="result-label">Fewer Errors</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">3x</div>
+                                    <div class="result-label">Team Productivity</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-study-card">
+                    <div class="case-study-image">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Manufacturing Cloud">
+                        <div class="case-study-badge">Managed Services</div>
+                    </div>
+                    <div class="case-study-content">
+                        <span class="case-study-industry">Manufacturing</span>
+                        <h3>Manufacturing Firm – Managed Cloud Services</h3>
+                        <p>Provided 24×7 monitoring, optimisation, and compliance support for business-critical systems.</p>
+                        
+                        <div class="case-study-challenge">
+                            <h4>Challenge:</h4>
+                            <p>Limited IT resources struggling to manage cloud environment, leading to security concerns and performance issues.</p>
+                        </div>
+                        
+                        <div class="case-study-solution">
+                            <h4>Solution:</h4>
+                            <ul>
+                                <li>24/7 monitoring and alerting</li>
+                                <li>Regular security patching and updates</li>
+                                <li>Cost optimization and reporting</li>
+                                <li>Compliance management (ISO 27001)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="case-study-results">
+                            <h4>Results:</h4>
+                            <div class="results-grid">
+                                <div class="result-item">
+                                    <div class="result-value">40%</div>
+                                    <div class="result-label">Cost Savings</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">100%</div>
+                                    <div class="result-label">Compliance</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">60%</div>
+                                    <div class="result-label">Faster Issue Resolution</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Client Feedback</span>
+                <h2 class="section-title">What Our Indian Clients Say</h2>
+                <p class="section-subtitle">Hear from businesses across India that transformed with our cloud solutions</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <!-- Testimonial 1: Codinker -->
+                <div class="testimonial-card animate-scale">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">
+                            "ZensusTech transformed our cloud infrastructure completely. Their Azure migration strategy was flawless, and the cost savings exceeded our expectations. The team's expertise and dedication are exceptional."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&h=400&q=80" alt="Sourabh Tiwari">
+                            </div>
+                            <div class="author-info">
+                                <div class="author-name">Sourabh Tiwari</div>
+                                <div class="author-company">Codinker</div>
+                                <div class="author-role">Chief Technology Officer</div>
+                                <div class="company-badge">IT Services Company</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2: ByteKode Labs -->
+                <div class="testimonial-card animate-scale" data-delay="100">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">
+                            "The DevOps automation implementation by ZensusTech revolutionized our development process. Deployment times went from hours to minutes, and our team's productivity tripled. Highly recommended!"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&h=400&q=80" alt="Vijender">
+                            </div>
+                            <div class="author-info">
+                                <div class="author-name">Vijender Singh</div>
+                                <div class="author-company">ByteKode Labs</div>
+                                <div class="author-role">Founder & CEO</div>
+                                <div class="company-badge">SaaS Platform</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3: UrbanVistaa -->
+                <div class="testimonial-card animate-scale" data-delay="200">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">
+                            "As a growing real estate platform, we needed reliable cloud infrastructure. ZensusTech provided 24/7 managed services that ensured our platform never went down during peak traffic. Outstanding support!"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005-128?auto=format&fit=crop&w=400&h=400&q=80" alt="Thejes">
+                            </div>
+                            <div class="author-info">
+                                <div class="author-name">Thejes Gowda</div>
+                                <div class="author-company">UrbanVistaa</div>
+                                <div class="author-role">Operations Director</div>
+                                <div class="company-badge">Real Estate Platform</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-stats">
+                <div class="testimonial-stat-item">
+                    <div class="testimonial-stat-value">98%</div>
+                    <div class="testimonial-stat-label">Client Retention Rate</div>
+                </div>
+                <div class="testimonial-stat-item">
+                    <div class="testimonial-stat-value">4.9/5</div>
+                    <div class="testimonial-stat-label">Average Client Rating</div>
+                </div>
+                <div class="testimonial-stat-item">
+                    <div class="testimonial-stat-value">24h</div>
+                    <div class="testimonial-stat-label">Average Response Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries We Serve -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Industries We Transform</h2>
+                <p class="section-subtitle">Expert cloud solutions tailored for diverse business sectors</p>
+            </div>
+            
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Retail & E-commerce</h3>
+                    <p>Scalable solutions for seasonal demand and omnichannel experiences with real-time analytics.</p>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Manufacturing</h3>
+                    <p>IoT integration, supply chain optimization, and predictive maintenance solutions.</p>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>SaaS & Technology</h3>
+                    <p>High-availability architectures and rapid deployment pipelines for software companies.</p>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Real Estate</h3>
+                    <p>Property management platforms and virtual tour solutions with secure data handling.</p>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education</h3>
+                    <p>Remote learning platforms and scalable infrastructure for educational institutions.</p>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Financial Services</h3>
+                    <p>Secure, compliant cloud environments for financial data and transactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section bg-gradient">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready for Your Success Story?</h2>
+                <p class="cta-text">Join our growing list of satisfied clients and transform your business with cloud innovation.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-light">
+                        <span>Start Your Journey</span>
+                        <i class="fas fa-rocket"></i>
+                    </a>
+                    <a href="tel:+919823101112" class="btn btn-outline-light">
+                        <span>Call for Consultation</span>
+                        <i class="fas fa-phone-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        Zensus<span>Tech</span>
+                    </a>
+                    <p>Next-generation cloud technology and digital solutions for growing businesses across India and the UK.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/zensustech/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#cloud-transformation">Cloud Migration</a></li>
+                        <li><a href="services.html#managed-services">Managed Services</a></li>
+                        <li><a href="services.html#application-modernization">Application Modernization</a></li>
+                        <li><a href="services.html#devops-automation">DevOps & Automation</a></li>
+                        <li><a href="services.html#cloud-security">Cloud Security</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@zensustech.com</li>
+                        <li><i class="fas fa-phone"></i> +91 9823 10 11 12</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India | United Kingdom</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2025</span> ZensusTech. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    
+    <style>
+        /* Additional button styles for case studies page */
+        .hero-btn-primary, .hero-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .hero-btn-primary {
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            color: #0b5cff;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+            background: white;
+        }
+        
+        .hero-btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+    </style>
+</body>
+</html>

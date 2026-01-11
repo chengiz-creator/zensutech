@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZensusTech | Cloud & Digital Innovation</title>
+    <meta name="description" content="ZensusTech helps SMBs accelerate digital transformation with expert cloud consulting, migration, and 24×7 managed services across Azure, AWS, and GCP.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        /* Improved Hero Section */
+        .hero-container {
+            background: 
+                linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.9)),
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&h=600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            padding: 120px 0 80px;
+            color: #ffffff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-container::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, #ffffff, transparent);
+            z-index: 1;
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+        }
+        
+        .hero-title .text-gradient {
+            background: linear-gradient(135deg, #00a3ff, #4f8bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+        
+        .hero-btn-primary {
+            background: linear-gradient(135deg, #00a3ff, #0b5cff);
+            color: #ffffff;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(11, 92, 255, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(11, 92, 255, 0.4);
+            background: linear-gradient(135deg, #0b5cff, #00a3ff);
+        }
+        
+        .hero-btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+            transform: translateY(-3px);
+        }
+        
+        .cloud-platforms {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            opacity: 0.9;
+        }
+        
+        .cloud-platforms img {
+            height: 35px;
+            filter: brightness(0) invert(1);
+            transition: transform 0.3s ease;
+        }
+        
+        .cloud-platforms img:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .float-1 {
+            top: 20%;
+            left: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .float-2 {
+            top: 60%;
+            right: 10%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        .float-3 {
+            top: 40%;
+            left: 70%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            position: relative;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(11, 92, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0b5cff, #00a3ff);
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(11, 92, 255, 0.15);
+        }
+        
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(11, 92, 255, 0.1), rgba(0, 163, 255, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 28px;
+            color: #0b5cff;
+        }
+        
+        .stat-value {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b5cff, #00a3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        
+        .stat-description {
+            color: #64748b;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Trusted By Section */
+        .trust-section {
+            padding: 80px 0;
+        }
+        
+        .trust-logos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .trust-logo-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            min-height: 100px;
+        }
+        
+        .trust-logo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(11, 92, 255, 0.1);
+            border-color: #0b5cff;
+        }
+        
+        .client-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            text-align: center;
+        }
+        
+        .client-name.codinker {
+            color: #0b5cff;
+        }
+        
+        .client-name.mr-enterprises {
+            color: #00a3ff;
+        }
+        
+        .client-name.bytekode {
+            color: #4f46e5;
+        }
+        
+        .client-name.urbanvistaa {
+            color: #06b6d4;
+        }
+        
+        .client-name.digitalnation {
+            color: #8b5cf6;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-container {
+                padding: 100px 0 60px;
+            }
+            
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .trust-logos-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-container {
+                padding: 80px 0 40px;
+                margin-top: 70px;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 40px;
+            }
+            
+            .hero-btn-primary,
+            .hero-btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+                padding: 14px 24px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stat-item {
+                padding: 30px 20px;
+            }
+            
+            .trust-logos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-subtitle {
+                font-size: 15px;
+            }
+            
+            .cloud-platforms {
+                gap: 25px;
+            }
+            
+            .cloud-platforms img {
+                height: 25px;
+            }
+            
+            .trust-logos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .client-name {
+                font-size: 18px;
+            }
+        }
+        
+        /* Adjust header spacing */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919823101112" class="whatsapp-float" target="_blank" aria-label="Contact on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="images/zensustech-logo.png" alt="ZensusTech Logo" onerror="this.onerror=null; this.src='images/logo-placeholder.svg';">
+                    <span class="logo-text">Zensus<span class="logo-highlight">Tech</span></span>
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="case-studies.html" class="nav-link">Case Studies</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="contact.html" class="nav-cta">Get Started</a>
+                </div>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero-container">
+        <div class="floating-elements">
+            <div class="floating-element float-1">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Cloud Migration</span>
+            </div>
+            <div class="floating-element float-2">
+                <i class="fas fa-shield-alt"></i>
+                <span>Security First</span>
+            </div>
+            <div class="floating-element float-3">
+                <i class="fas fa-bolt"></i>
+                <span>24/7 Support</span>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title animate-fade-up">
+                    Transform Your Business with <span class="text-gradient">Cloud Innovation</span>
+                </h1>
+                
+                <p class="hero-subtitle animate-fade-up" data-delay="100">
+                    Expert cloud consulting, migration, and 24×7 managed services across Azure, AWS, and GCP. 
+                    We help SMBs accelerate digital transformation and achieve operational excellence.
+                </p>
+                
+                <div class="hero-buttons animate-fade-up" data-delay="200">
+                    <a href="contact.html" class="hero-btn-primary">
+                        <span>Start Free Consultation</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="services.html" class="hero-btn-secondary">
+                        <span>Explore Our Services</span>
+                        <i class="fas fa-play-circle"></i>
+                    </a>
+                </div>
+                
+                <div class="cloud-platforms animate-fade-up" data-delay="300">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Microsoft_Azure.svg" alt="Microsoft Azure" height="35">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="Amazon Web Services" height="35">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg" alt="Google Cloud Platform" height="35">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Commitment</span>
+                <h2 class="section-title">Delivering Exceptional Results</h2>
+                <p class="section-subtitle">We measure our success by the value we deliver to our clients</p>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-item animate-scale">
+                    <div class="stat-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                    <p class="stat-description">Every client receives personalized attention and solutions tailored to their specific business needs</p>
+                </div>
+                
+                <div class="stat-item animate-scale" data-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Cost Reduction</div>
+                    <p class="stat-description">Optimized cloud infrastructure that maximizes ROI and minimizes operational expenses</p>
+                </div>
+                
+                <div class="stat-item animate-scale" data-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Expert Support</div>
+                    <p class="stat-description">Round-the-clock monitoring and support to ensure your business never stops</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="section trust-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Trusted Partners</span>
+                <h2 class="section-title">Trusted by Industry Leaders</h2>
+                <p class="section-subtitle">We're proud to partner with innovative businesses across industries</p>
+            </div>
+            
+            <div class="trust-logos-grid">
+                <div class="trust-logo-item">
+                    <div class="client-name codinker">Codinker</div>
+                </div>
+                <div class="trust-logo-item">
+                    <div class="client-name mr-enterprises">MR Enterprises</div>
+                </div>
+                <div class="trust-logo-item">
+                    <div class="client-name bytekode">ByteKode Labs</div>
+                </div>
+                <div class="trust-logo-item">
+                    <div class="client-name urbanvistaa">UrbanVistaa</div>
+                </div>
+                <div class="trust-logo-item">
+                    <div class="client-name digitalnation">Digitalnation247</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="section services-section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Expertise</span>
+                <h2 class="section-title">Transformative Cloud Services</h2>
+                <p class="section-subtitle">Comprehensive solutions designed for SMBs</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card animate-scale">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Cloud Migration</h3>
+                    <p>Seamless migration to Azure, AWS, and GCP with minimal disruption and maximum efficiency.</p>
+                    <a href="services.html#migration" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card animate-scale" data-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Managed Services</h3>
+                    <p>24×7 monitoring, security, and support to keep your cloud environment optimized and secure.</p>
+                    <a href="services.html#managed" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card animate-scale" data-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>DevOps & Automation</h3>
+                    <p>CI/CD pipelines, Infrastructure as Code, and automation for faster, reliable deployments.</p>
+                    <a href="services.html#devops" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-60">
+                <a href="services.html" class="btn btn-secondary">
+                    <span>View All Services</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Expertise -->
+    <section class="section platforms-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Multi-Cloud Expertise</h2>
+                <p class="section-subtitle">Vendor-neutral solutions across leading platforms</p>
+            </div>
+            
+            <div class="platforms-grid">
+                <div class="platform-card azure">
+                    <div class="platform-icon">
+                        <i class="fab fa-microsoft"></i>
+                    </div>
+                    <h3>Microsoft Azure</h3>
+                    <p>Comprehensive Azure services including migration, management, and optimization.</p>
+                    <ul>
+                        <li>Azure Infrastructure</li>
+                        <li>Azure DevOps</li>
+                        <li>Microsoft 365</li>
+                    </ul>
+                </div>
+                
+                <div class="platform-card aws">
+                    <div class="platform-icon">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <h3>Amazon Web Services</h3>
+                    <p>Scalable AWS solutions with focus on cost optimization and security.</p>
+                    <ul>
+                        <li>EC2 & S3</li>
+                        <li>AWS Lambda</li>
+                        <li>RDS & DynamoDB</li>
+                    </ul>
+                </div>
+                
+                <div class="platform-card gcp">
+                    <div class="platform-icon">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <h3>Google Cloud Platform</h3>
+                    <p>AI/ML powered GCP solutions for data-driven businesses.</p>
+                    <ul>
+                        <li>Google Kubernetes</li>
+                        <li>BigQuery</li>
+                        <li>Cloud Functions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section bg-gradient">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Transform Your Cloud Strategy?</h2>
+                <p class="cta-text">Get a free consultation with our cloud experts and discover how we can help your business grow.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-light">
+                        <span>Start Free Consultation</span>
+                        <i class="fas fa-calendar-check"></i>
+                    </a>
+                    <a href="tel:+919823101112" class="btn btn-outline-light">
+                        <span>Call Us Now</span>
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        Zensus<span>Tech</span>
+                    </a>
+                    <p>Next-generation cloud technology and digital solutions for growing businesses across India and the UK.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/zensustech/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#migration">Cloud Migration</a></li>
+                        <li><a href="services.html#managed">Managed Services</a></li>
+                        <li><a href="services.html#security">Cloud Security</a></li>
+                        <li><a href="services.html#devops">DevOps & Automation</a></li>
+                        <li><a href="services.html#consulting">Cloud Consulting</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> info@zensustech.com</li>
+                        <li><i class="fas fa-phone"></i> +91 9823 10 11 12</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India | United Kingdom</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ZensusTech. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
